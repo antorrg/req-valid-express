@@ -3,8 +3,8 @@ layout: home
 
 hero:
   name: "req-valid-express"
-  text: "Type-safe request validation for Express"
-  tagline: Simple, powerful, and type-safe validation middleware.
+  text: "Type-safe schema validation for Express and Node.js"
+  tagline: Simple, zero-dependency validation — Express middleware and standalone Node.js validator.
   actions:
     - theme: brand
       text: Get Started
@@ -15,9 +15,9 @@ hero:
 
 features:
   - title: Type-Safe
-    details: Full TypeScript support with automatic type inference.
-  - title: Express Native
-    details: Built specifically for Express.js, integrating seamlessly as middleware.
+    details: Full TypeScript support with runtime typing, coercion, and sanitization.
+  - title: Express & Node.js Ready
+    details: Integrates seamlessly as Express middleware and works as standalone pure functions in any Node.js environment.
   - title: Independent Validation
-    details: Fully self-contained library for schema definition and validation, using the node.js core (readline) for schema creation.
+    details: Fully self-contained library for schema definition and validation, using the Node.js core (readline) for schema creation.
 ---

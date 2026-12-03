@@ -1,25 +1,86 @@
-# Rules
+# Rules (`QueryRule`)
 
-Las **rules** son validaciones predefinidas que puedes usar directamente en tu esquema.
+Las **rules** permiten restringir los valores permitidos de campos específicos (comportamiento tipo `enum`) al utilizar `validateQuery` en Express o `validateQuery` / `validateOptions` en Node.js.
 
-## Uso básico
+::: info ¿Buscas expresiones regulares predefinidas?
+Si necesitas validar formatos como `EMAIL`, `UUIDv4`, `OBJECT_ID` o `PASSWORD` con expresiones regulares, consulta [ValidReg](/es/guide/validReg) y [validateRegex](/es/guide/validateRegex).
+:::
+
+## Tipo `QueryRule`
 
 ```ts
-const schema = {
-  body: {
-    email: { type: "string", rules: "email" },
-    userId: { type: "string", rules: "uuidv4" }
-  }
-};
+type QueryRule = Record<string, (string | number | boolean)[]>;
 ```
 
-## Reglas Disponibles
+Se pasa como **segundo argumento** en `Validator.validateQuery` y como **tercer argumento** en `NodeValidator.validateQuery` / `NodeValidator.validateOptions`.
 
-| Regla | Descripción | Regex |
-| :--- | :--- | :--- |
-| `EMAIL` | Valida formato de correo electrónico | `/^[^\s@]+@[^\s@]+\.[^\s@]+$/` |
-| `PASSWORD` | Mínimo 8 caracteres, al menos una mayúscula | `/^(?=.*[A-Z]).{8,}$/` |
-| `UUIDv4` | Identificador único universal v4 | `/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i` |
-| `INT` | Solo números enteros positivos | `/^\d+$/` |
-| `OBJECT_ID` | MongoDB ObjectId | `/^[0-9a-fA-F]{24}$/` |
-| `FIREBASE_ID` | Firebase Push ID | `/^[A-Za-z0-9_-]{20}$/` |
+## Cómo funciona
+
+1. Primero se ejecuta la validación de estructura, tipado, coerción y defaults según el `schema`.
+2. Luego, para cada campo definido en `rules`, el motor verifica de forma **estricta** (`typeof candidate === typeof value && candidate === value`) que el valor validado esté incluido en la lista de valores permitidos.
+
+### Reglas y validaciones aplicadas
+
+- Si defines una regla para un campo que **no existe** en el objeto validado → lanza error: `Rule defined for unknown field '<campo>'`.
+- Si el valor es `null` o `undefined` → lanza error.
+- Si el valor es un array (por ejemplo, query repetida `?order=ASC&order=DESC`) → se rechaza.
+- Solo se admiten valores primitivos (`string`, `number`, `boolean`).
+- Como la comprobación ocurre **después** del tipado y sanitización, los valores en `rules` deben coincidir con el **tipo ya convertido** (por ejemplo `[1, 2]` para un campo `"int"`, `[true]` para `"boolean"`, `["ASC", "DESC"]` si sanitizaste con `uppercase: true`).
+
+## Ejemplo en Express
+
+```ts
+import { Validator } from "req-valid-express";
+import type { Schema } from "req-valid-express";
+
+const querySchema: Schema = {
+  page: { type: "int", default: 1 },
+  limit: { type: "int", default: 5 },
+  searchField: { type: "string", default: "levelName", sanitize: { trim: true } },
+  sortBy: { type: "string", default: "id", sanitize: { trim: true } },
+  order: { type: "string", default: "ASC", sanitize: { trim: true, uppercase: true } },
+  level: { type: "int", default: 1 },
+  onlyPublished: { type: "boolean", default: true },
+};
+
+const rules = {
+  searchField: ["levelName", "message", "status"],
+  sortBy: ["id", "time", "createdAt"],
+  order: ["ASC", "DESC"],
+  level: [1, 2, 3],
+  onlyPublished: [true, false],
+};
+
+router.get("/logs", Validator.validateQuery(querySchema, rules), (req, res) => {
+  res.json(req.context?.query);
+});
+```
+
+Si un cliente envía `?searchField=name`, el middleware responde con `400`:
+
+```text
+Invalid value for 'searchField'. Received: 'name'. Allowed: levelName, message, status
+```
+
+## Ejemplo en Node.js (`NodeValidator`)
+
+```ts
+import { NodeValidator } from "req-valid-express";
+import type { Schema } from "req-valid-express";
+
+const optionsSchema: Schema = {
+  status: { type: "string", default: "active" },
+  limit: { type: "int", default: 10 },
+};
+
+const rules = {
+  status: ["active", "inactive"],
+};
+
+const result = NodeValidator.validateOptions(
+  { status: "active", limit: "25" },
+  optionsSchema,
+  rules
+);
+// { status: "active", limit: 25 }
+```

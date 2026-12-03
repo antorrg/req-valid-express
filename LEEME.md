@@ -6,9 +6,11 @@ Incluye soporte para **TypeScript**, **CommonJS** y **ESM**.
 
 [![npm version](https://img.shields.io/npm/v/req-valid-express.svg)](https://www.npmjs.com/package/req-valid-express)
 [![npm downloads](https://img.shields.io/npm/dm/req-valid-express.svg)](https://www.npmjs.com/package/req-valid-express)
+[![docs](https://img.shields.io/badge/docs-GitHub%20Pages-2ecc71)](https://antorrg.github.io/req-valid-express/es/)
 
 ---
-[**Puede leer esto en Ingles**](./README.md)
+📚 **Documentación completa:** [https://antorrg.github.io/req-valid-express/es/](https://antorrg.github.io/req-valid-express/es/)  
+[**Puede leer esto en Inglés**](./README.md)
 
 ## 📦 Instalación
 

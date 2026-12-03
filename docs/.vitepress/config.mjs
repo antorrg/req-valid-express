@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 
 export default defineConfig({
   title: "req-valid-express",
-  description: "Type-safe request validation for Express",
+  description: "Type-safe request validation for Express and Node.js",
   base: "/req-valid-express/", // IMPORTANTE para GitHub Pages
 
   locales: {
@@ -16,8 +16,8 @@ export default defineConfig({
             text: "Guide",
             items: [
               { text: "Getting Started", link: "/guide/introduction" },
-              { text: "Validator (Express)", link: "/guide/validateBody" },
-              { text: "NodeValidator", link: "/guide/rules" }
+              { text: "Validator (Express)", link: "/guide/validation-express" },
+              { text: "NodeValidator", link: "/guide/validation-node" }
             ]
           },
           { text: "Examples", link: "/guide/examples" }
@@ -32,28 +32,34 @@ export default defineConfig({
                 { text: "Introduction", link: "/guide/introduction" },
                 { text: "Getting Started", link: "/guide/getting-started" },
                 { text: "Schemas", link: "/guide/schema" },
-                { text: "CLI", link: "/guide/cli" },
+                { text: "Sanitization", link: "/guide/sanitization" },
+                { text: "CLI", link: "/guide/cli" }
               ]
             },
             {
               text: "Validator (Express)",
-              collapsed: true,
+              collapsed: false,
               items: [
-                { text: "Main methods", link: "/guide/validation" },
-                { text: "ValidateQuery", link: "/guide/validateQuery" },
-                { text: "ValidateHeaders", link: "/guide/validateHeaders" },
-                { text: "ValidateRegex", link: "/guide/validateRegex"},
-                { text: "ParamId", link: "/guide/paramId" },
-                { text: "Errors", link: "/guide/exp-errors" }
+                { text: "Main Methods", link: "/guide/validation-express" },
+                { text: "Error Handling", link: "/guide/errors-express" }
               ]
             },
             {
-              text: "NodeValidator",
-              collapsed: true,
+              text: "NodeValidator (Node.js)",
+              collapsed: false,
               items: [
-                { text: "ValidReg", link: "/guide/validReg" },
-                { text: "Rules", link: "/guide/rules" },
-                { text: "ValidateRegex", link: "/guide/validateRegex" }
+                { text: "Main Methods", link: "/guide/validation-node" },
+                { text: "Error Handling", link: "/guide/errors-node" }
+              ]
+            },
+            {
+              text: "Shared Utilities",
+              collapsed: false,
+              items: [
+                { text: "Rules (QueryRule)", link: "/guide/rules" },
+                { text: "validateRegex", link: "/guide/validateRegex" },
+                { text: "paramId / validateId", link: "/guide/paramId" },
+                { text: "ValidReg", link: "/guide/validReg" }
               ]
             },
             {
@@ -94,28 +100,34 @@ export default defineConfig({
                 { text: "Introducción", link: "/es/guide/introduction" },
                 { text: "Comenzar", link: "/es/guide/getting-started" },
                 { text: "Schemas", link: "/es/guide/schema" },
-                { text: "CLI", link: "/es/guide/cli" },
+                { text: "Sanitización", link: "/es/guide/sanitization" },
+                { text: "CLI", link: "/es/guide/cli" }
               ]
             },
             {
               text: "Validator (Express)",
-              collapsed: true,
+              collapsed: false,
               items: [
-                { text: "Principales métodos", link: "/es/guide/validation-express" },
-                { text: "ValidateRegex", link: "/guide/validateRegex"},
-                { text: "ParamId", link: "/es/guide/paramId" },
-                { text: "Errores", link: "/es/guide/errors" }
+                { text: "Métodos principales", link: "/es/guide/validation-express" },
+                { text: "Manejo de errores", link: "/es/guide/errors-express" }
               ]
             },
             {
-              text: "NodeValidator",
-              collapsed: true,
+              text: "NodeValidator (Node.js)",
+              collapsed: false,
               items: [
-                { text: "Principales métodos", link: "/es/guide/validation-node" },
-                { text: "ValidateRegex", link: "/guide/validateRegex"},
-                { text: "ValidReg", link: "/es/guide/validReg" },
-                { text: "Rules", link: "/es/guide/rules" },
-                { text: "ValidateRegex", link: "/es/guide/validateRegex" }
+                { text: "Métodos principales", link: "/es/guide/validation-node" },
+                { text: "Manejo de errores", link: "/es/guide/errors-node" }
+              ]
+            },
+            {
+              text: "Validadores auxiliares",
+              collapsed: false,
+              items: [
+                { text: "Rules (QueryRule)", link: "/es/guide/rules" },
+                { text: "validateRegex", link: "/es/guide/validateRegex" },
+                { text: "paramId / validateId", link: "/es/guide/paramId" },
+                { text: "ValidReg", link: "/es/guide/validReg" }
               ]
             },
             {

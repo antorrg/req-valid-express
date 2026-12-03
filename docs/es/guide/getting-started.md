@@ -1,12 +1,12 @@
 # Comenzar
 
-`req-valid-express` no admite campos opcionales implícitos. Todo campo esperado debe estar definido explícitamente en el esquema de validación, si se necesita un campo opcional deberá tener un valor `default`.
+`req-valid-express` no admite campos opcionales implícitos. Todo campo esperado debe estar definido explícitamente en el esquema de validación; si se necesita un campo opcional, deberá incluir un valor `default`.
 
-La librería escribe un objeto en base al `schema` declarado, sin modificar los datos de entrada. Los datos almacenados en estos objetos corresponden exactamente, en nombre y tipo, a lo definido en el esquema.
+La librería construye un objeto nuevo en base al `schema` declarado, descartando cualquier propiedad que no haya sido definida. Los datos resultantes corresponden exactamente, en nombre y tipo, a lo definido en el esquema.
 
-Si un campo requerido no está presente, se lanzará un error. La librería permite definir valores por defecto: si un campo llega vacío o no está presente y tiene un valor por defecto declarado en el esquema, dicho valor será asignado automáticamente.
+Si un campo requerido no está presente (o llega como `null`/`undefined`) y no tiene `default`, se lanzará un error. Si tiene un valor por defecto declarado en el esquema, dicho valor será asignado automáticamente.
 
-Esta librería puede utilizarse en proyectos que utilicen `CommonJS`, `ESM` (ECMAScript Modules) o `TypeScript`.
+Esta librería puede utilizarse en proyectos que utilicen **CommonJS**, **ESM** (ECMAScript Modules) o **TypeScript**.
 
 ## Instalación
 
@@ -18,41 +18,44 @@ Para instalar la librería ejecuta el siguiente comando:
 npm install req-valid-express
 ```
 
-o:
+o con pnpm:
 
 ```bash
-pnpm install req-valid-express
+pnpm add req-valid-express
 ```
 
-Una vez realizada la instalación se recomienda fuertemente no crear esquemas de validación de forma manual a fin de evitar errores de sintaxis. 
-
-
-La librería posee una herramienta de línea de comandos interactiva que lo guiará en el proceso de la construcción del esquema (Verá la creación de esquemas en el apartado `CLI`, [Interfaz de Línea de Comandos])
+Una vez realizada la instalación, se recomienda crear los esquemas de validación con la herramienta interactiva provista por la librería para evitar errores de sintaxis (ver la sección [CLI](/es/guide/cli)).
 
 ## Uso
 
-La libreria puede utilizarse en express:
+### En Express
 
-```javascript
-import { Validator } from 'req-valid-express'
+```ts
+import { Validator } from "req-valid-express";
 ```
 
-o bien:
+o en CommonJS:
 
-```javascript
-const { Validator } = require('req-valid-express')
+```js
+const { Validator } = require("req-valid-express");
 ```
 
-Y en aplicaciones de Node.js como Electron, etc.
+### En Node.js (Electron, Next.js, WebSockets, scripts)
 
-```javascript
-import { NodeValidator } from 'req-valid-express'
+```ts
+import { NodeValidator } from "req-valid-express";
 ```
 
-o:
+o en CommonJS:
 
-```javascript
-const { NodeValidator } = require('req-valid-express')
+```js
+const { NodeValidator } = require("req-valid-express");
 ```
 
-Los métodos y sus respectivos usos se encuentran en los apartados para express o node.
+### Tipo `Schema` en TypeScript
+
+```ts
+import type { Schema } from "req-valid-express";
+```
+
+Los métodos y sus respectivos usos se detallan en las secciones de [Validator (Express)](/es/guide/validation-express) y [NodeValidator](/es/guide/validation-node).

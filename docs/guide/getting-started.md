@@ -1,56 +1,61 @@
-# Getting-started
+# Getting Started
 
-`req-valid-express` does not support implicit optional fields. Every expected field must be explicitly defined in the validation schema. If an optional field is required, it must have a `default` value.
+`req-valid-express` does not support implicit optional fields. Every expected field must be explicitly defined in the validation schema; if a field can be omitted, it must provide a `default` value.
 
-The library writes an object based on the declared schema, without modifying the input data. The data stored in these objects corresponds exactly, in name and type, to what is defined in the schema.
+The library builds a new object based on the declared `schema`, stripping any undeclared properties. The resulting data strictly matches the names and types defined in your schema.
 
-If a required field is not present, an error will be thrown. The library allows you to define default values: if a field arrives empty or is not present and has a default value declared in the schema, that value will be assigned automatically.
+If a required field is missing (or arrives as `null`/`undefined`) and has no `default`, an error is thrown. If a default value is defined in the schema, it is assigned automatically.
 
-This can be used in projects that use `CommonJS`, `ESM` (ECMAScript Modules), or `TypeScript`.
+This library works seamlessly in **CommonJS**, **ESM** (ECMAScript Modules), and **TypeScript** projects.
 
 ## Installation
 
-::: Tip
+::: tip
 To install the library, run the following command:
+:::
 
 ```bash
 npm install req-valid-express
 ```
 
-or:
+or with pnpm:
 
 ```bash
-pnpm install req-valid-express
+pnpm add req-valid-express
 ```
 
-Once installed, it is strongly recommended not to manually create validation schemas to avoid syntax errors.
-
-The library includes an interactive command-line tool that will guide you through the schema creation process (see the `CLI` section, [Command Line Interface]).
+Once installed, it is strongly recommended to generate validation schemas using the interactive CLI provided by the library to avoid syntax mistakes (see the [CLI](/guide/cli) section).
 
 ## Usage
 
-The library can be used in Express:
+### In Express
 
-```javascript
-import { Validator } from 'req-valid-express'
+```ts
+import { Validator } from "req-valid-express";
 ```
 
-or:
+or in CommonJS:
 
-```javascript
-const { Validator } = require('req-valid-express')
+```js
+const { Validator } = require("req-valid-express");
 ```
 
-And in Node.js applications such as Electron, etc.
+### In Node.js (Electron, Next.js, WebSockets, scripts)
 
-```javascript
-import { NodeValidator } from 'req-valid-express'
+```ts
+import { NodeValidator } from "req-valid-express";
 ```
 
-or:
+or in CommonJS:
 
-```javascript
-const { NodeValidator } = require('req-valid-express')
+```js
+const { NodeValidator } = require("req-valid-express");
 ```
 
-The methods and their respective uses can be found in the sections for Express or Node.js.
+### `Schema` type in TypeScript
+
+```ts
+import type { Schema } from "req-valid-express";
+```
+
+See [Validator (Express)](/guide/validation-express) and [NodeValidator](/guide/validation-node) for detailed method usage.
